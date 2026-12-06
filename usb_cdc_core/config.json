@@ -3,6 +3,7 @@
     "VERILOG_FILES": "dir::src/*.v",
     "CLOCK_PORT": "clk_i",
     "CLOCK_NET": "clk_i",
+    "SYNTH_STRATEGY": "AREA 3",
     "pdk::sky130*": {
         "CLOCK_PERIOD": 15.6,
         "FP_CORE_UTIL": 45,

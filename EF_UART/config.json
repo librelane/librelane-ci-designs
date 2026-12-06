@@ -5,6 +5,5 @@
     "CLOCK_PERIOD": 17,
     "SIGNOFF_SDC_FILE": "dir::../.common/signoff.sdc",
     "FP_CORE_UTIL": 65,
-    "PL_TARGET_DENSITY_PCT": 75,
-    "SYNTH_STRATEGY": "AREA 1"
+    "PL_TARGET_DENSITY_PCT": 75
 }
