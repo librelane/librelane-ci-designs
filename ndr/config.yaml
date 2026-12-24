@@ -1,0 +1,12 @@
+DESIGN_NAME: top
+VERILOG_FILES: dir::src.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 10
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 100, 100]
+NON_DEFAULT_RULES:
+  wide:
+    width: ["*2"]
+    spacing: ["*2"]
+DRT_ASSIGN_NDR:
+  "^d$": wide

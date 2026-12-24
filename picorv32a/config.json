@@ -9,6 +9,7 @@
     "DPL_CELL_PADDING": 2,
     "CLOCK_PERIOD": 24,
     "FP_CORE_UTIL": 35,
+    "SYNTH_STRATEGY": "DELAY 4",
     "pdk::sky130*": {
         "SYNTH_MAX_FANOUT": 6,
         "scl::sky130_fd_sc_ms": {

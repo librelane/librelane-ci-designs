@@ -14,14 +14,13 @@
 # limitations under the License.
 import os
 import json
+import pathlib
 import click
 import shutil
-from librelane.common.misc import mkdirp
-
 from librelane.flows import Flow
 from librelane.config import Macro
 
-__dir__ = os.path.dirname(os.path.realpath(__file__))
+__file_dir__ = pathlib.Path(__file__).resolve().parent
 
 
 @click.command(context_settings={"ignore_unknown_options": True})
@@ -35,12 +34,13 @@ def main(
 ):
     TargetFlow = Flow.factory.get("Classic")
 
-    upe_dir = os.path.join(__dir__, "src", "openlane", "user_proj_example")
-    upe_config_path = os.path.join(upe_dir, "config.json")
-    upe_config = json.load(open(upe_config_path))
+    upe_dir = __file_dir__ / "src" / "openlane" / "user_proj_example"
+    upe_config_path = upe_dir / "config.json"
+    with open(upe_config_path, encoding="utf8") as f:
+        upe_config = json.load(f)
     upe_config.update(
         **{
-            "BASE_SDC_FILE": os.path.join(__dir__, "base_user_proj_example.sdc"),
+            "BASE_SDC_FILE": str(__file_dir__ / "base_user_proj_example.sdc"),
             "RUN_IRDROP_REPORT": False,
             "meta": {"version": 1},
         }
@@ -57,12 +57,12 @@ def main(
     user_proj_example = Macro.from_state(upe_state_out)
     user_proj_example.instantiate("mprj", (60, 15))
 
-    upw_dir = os.path.join(__dir__, "src", "openlane", "user_project_wrapper")
+    upw_dir = __file_dir__ / "src" / "openlane" / "user_project_wrapper"
     upw_config_path = os.path.join(upw_dir, "config.json")
     upw_config = json.load(open(upw_config_path))
     upw_config.update(
         **{
-            "BASE_SDC_FILE": os.path.join(__dir__, "base_user_project_wrapper.sdc"),
+            "BASE_SDC_FILE": str(__file_dir__ / "base_user_project_wrapper.sdc"),
             "MACROS": {"user_proj_example": user_proj_example},
             "EXTRA_GDS_FILES": None,
             "EXTRA_SPEFS": None,
@@ -81,10 +81,9 @@ def main(
     )
     upw_flow.start(tag=run_tag)
 
-    runs_dir = os.path.join(__dir__, "runs")
-    run_dir_final = os.path.join(runs_dir, run_tag)
-    mkdirp(runs_dir)
-    shutil.copytree(upw_flow.run_dir, run_dir_final)
+    runs_dir = __file_dir__ / "runs"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(upw_flow.run_dir, runs_dir / run_tag)
 
 
 main()
