@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os
-import shutil
 import click
 
 from librelane.flows import Flow
@@ -234,8 +233,8 @@ def main(
             "FP_PDN_HSPACING": 3.2,
             "FP_PDN_VPITCH": 40,
             "FP_PDN_HPITCH": 40,
-            "FP_MACRO_HORIZONTAL_HALO": 20,
-            "FP_MACRO_VERTICAL_HALO": 20,
+            "FP_MACRO_HORIZONTAL_HALO": 15,
+            "FP_MACRO_VERTICAL_HALO": 15,
             "FP_PDN_CHECK_NODES": False,
             "RUN_IRDROP_REPORT": False,
             "RUN_KLAYOUT_DRC": False,

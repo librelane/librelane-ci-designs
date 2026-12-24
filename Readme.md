@@ -1,6 +1,6 @@
 # LibreLane CI Designs
 
-These are designs used in the testing of LibreLane or higher.
+These are designs used in the testing of LibreLane.
 
 They are not meant to serve as a reference *per se*. Matter of fact is, some of
 them are pretty bad. But they do exercise crucial functionality in LibreLane.

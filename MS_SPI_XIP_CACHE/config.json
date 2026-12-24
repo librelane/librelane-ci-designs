@@ -5,9 +5,13 @@
         "dir::./src/hdl/rtl/bus_wrappers/MS_SPI_XIP_CACHE_ahbl.v"
     ],
     "CLOCK_PORT": "HCLK",
-    "CLOCK_PERIOD": 10,
-    "FP_IO_MODE": "annealing",
-    "PL_TARGET_DENSITY_PCT": 75,
-    "FP_CORE_UTIL": 55,
-    "SYNTH_ABC_BUFFERING": false
+    "CLOCK_PERIOD": 20,
+    "IO_PIN_PLACEMENT_MODE": "annealing",
+    "PL_TARGET_DENSITY_PCT": 65,
+    "FP_CORE_UTIL": 45,
+    "SYNTH_ABC_BUFFERING": false,
+    "DRT_ANTENNA_REPAIR_ITERS": 5,
+    "PL_RESIZER_HOLD_SLACK_MARGIN": 0.15,
+    "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+    "GRT_ALLOW_CONGESTION": true
 }
